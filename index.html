@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نُخبة — منصة التفوق الدراسي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --primary: #4F46E5;
+  --primary-light: #6366F1;
+  --primary-dark: #3730A3;
+  --secondary: #06B6D4;
+  --secondary-light: #22D3EE;
+  --accent: #8B5CF6;
+  --emerald: #10B981;
+  --amber: #F59E0B;
+  --rose: #F43F5E;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-tertiary: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --border: rgba(15,23,42,0.08);
+  --border-hover: rgba(79,70,229,0.3);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-glow: 0 0 30px rgba(79,70,229,0.15);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  --nav-height: 68px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+[data-theme="dark"] {
+  --primary: #6366F1;
+  --primary-light: #818CF8;
+  --primary-dark: #4F46E5;
+  --secondary: #22D3EE;
+  --bg-primary: #0B0F1A;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1F2937;
+  --bg-card: #161D2F;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(99,102,241,0.4);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.2);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-glow: 0 0 40px rgba(99,102,241,0.25);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+::selection { background: rgba(79,70,229,0.2); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: var(--radius-full); }
+
+/* ===== UTILITY ===== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+.section-sm { padding: 64px 0; }
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-purple {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(79,70,229,0.1);
+  color: var(--primary);
+  border: 1px solid rgba(79,70,229,0.2);
+}
+[data-theme="dark"] .badge {
+  background: rgba(99,102,241,0.15);
+  border-color: rgba(99,102,241,0.3);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  box-shadow: 0 4px 15px rgba(79,70,229,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(79,70,229,0.45); }
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+.btn-lg { padding: 16px 32px; font-size: 16px; border-radius: var(--radius-lg); }
+.btn-ghost { color: var(--text-secondary); }
+.btn-ghost:hover { color: var(--primary); background: rgba(79,70,229,0.06); border-radius: var(--radius-sm); }
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  transition: var(--transition);
+  overflow: hidden;
+}
+.card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+[data-theme="dark"] .glass {
+  background: rgba(22,29,47,0.7);
+  border-color: rgba(255,255,255,0.08);
+}
+.tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tag-blue { background: rgba(79,70,229,0.1); color: var(--primary); }
+.tag-green { background: rgba(16,185,129,0.1); color: var(--emerald); }
+.tag-amber { background: rgba(245,158,11,0.1); color: var(--amber); }
+.tag-rose { background: rgba(244,63,94,0.1); color: var(--rose); }
+.stars { color: var(--amber); font-size: 13px; }
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-title { font-size: clamp(28px,4vw,40px); font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+.section-subtitle { font-size: 17px; color: var(--text-secondary); max-width: 560px; margin: 0 auto; }
+.progress-bar {
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 1s ease;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.avatar-gradient { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; }
+.divider { height: 1px; background: var(--border); margin: 0; }
+
+/* ===== LOADING SCREEN ===== */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  transition: opacity 0.5s ease;
+}
+.loading-logo {
+  font-size: 36px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.loading-bar-wrap { width: 200px; height: 3px; background: var(--border); border-radius: var(--radius-full); overflow: hidden; }
+.loading-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-full);
+  animation: loadProgress 1.8s ease forwards;
+}
+@keyframes loadProgress { from { width: 0 } to { width: 100% } }
+#loading-screen.hidden { opacity: 0; pointer-events: none; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  transition: var(--transition-slow);
+}
+.navbar.scrolled {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(20px);
+}
+.nav-inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.nav-logo {
+  font-size: 22px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+}
+.nav-logo span { color: var(--text-primary); -webkit-text-fill-color: var(--text-primary); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 auto;
+}
+.nav-link {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  position: relative;
+}
+.nav-link:hover { color: var(--primary); background: rgba(79,70,229,0.06); }
+.nav-link.active { color: var(--primary); font-weight: 600; }
+.mega-menu-trigger { position: relative; }
+.mega-menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: -60px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  width: 520px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: var(--transition);
+  z-index: 200;
+}
+.mega-menu-trigger:hover .mega-menu { opacity: 1; pointer-events: all; transform: translateY(0); }
+.mega-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+.mega-item:hover { background: var(--bg-secondary); }
+.mega-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.mega-item-text { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.mega-item-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.theme-toggle:hover { color: var(--primary); border-color: var(--border-hover); }
+.hamburger { display: none; width: 38px; height: 38px; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 1px solid var(--border); align-items: center; justify-content: center; flex-direction: column; gap: 5px; }
+.hamburger span { width: 20px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: var(--transition); display: block; }
+
+/* Mobile Nav */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 280px;
+  height: 100vh;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  z-index: 150;
+  padding: 80px 24px 24px;
+  transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+.mobile-nav.open { right: 0; box-shadow: var(--shadow-lg); }
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 140;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.mobile-overlay.open { opacity: 1; pointer-events: all; }
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+.mobile-nav-link:hover { background: var(--bg-secondary); color: var(--primary); }
+
+/* Bottom Nav (Mobile) */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  backdrop-filter: blur(20px);
+}
+.bottom-nav-inner { display: flex; justify-content: space-around; }
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+.bottom-nav-item.active { color: var(--primary); }
+.bottom-nav-item i { font-size: 20px; }
+.bottom-nav-icon-wrap { position: relative; }
+.bottom-nav-badge {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 16px;
+  height: 16px;
+  background: var(--rose);
+  color: white;
+  border-radius: 50%;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-primary);
+  z-index: 0;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: float 8s ease-in-out infinite;
+}
+[data-theme="dark"] .hero-orb { opacity: 0.12; }
+.hero-orb-1 { width: 600px; height: 600px; background: var(--primary); top: -100px; right: -100px; }
+.hero-orb-2 { width: 400px; height: 400px; background: var(--secondary); bottom: -50px; left: 0; animation-delay: 3s; }
+.hero-orb-3 { width: 300px; height: 300px; background: var(--accent); top: 40%; left: 40%; animation-delay: 6s; }
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+.hero-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.5;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.hero-text { animation: fadeInUp 0.8s ease; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+.hero-eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(79,70,229,0.4); } 50% { box-shadow: 0 0 0 8px rgba(79,70,229,0); } }
+.hero-title {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+.hero-subtitle { font-size: 18px; color: var(--text-secondary); margin-bottom: 36px; line-height: 1.8; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+.hero-stats { display: flex; gap: 32px; }
+.hero-stat-value { font-size: 26px; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+.hero-visual { position: relative; animation: fadeInLeft 0.8s ease 0.2s both; }
+.hero-card-main {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 2;
+}
+.hero-floating-card {
+  position: absolute;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: floatCard 4s ease-in-out infinite;
+  z-index: 3;
+}
+.hero-floating-card-1 { top: -20px; left: -40px; animation-delay: 0s; }
+.hero-floating-card-2 { bottom: 20px; left: -50px; animation-delay: 2s; }
+.hero-floating-card-3 { top: 50%; right: -40px; animation-delay: 1s; }
+@keyframes floatCard {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hero-subject-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+.hero-progress-card { padding: 20px; }
+.hero-video-preview {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, rgba(79,70,229,0.08), rgba(6,182,212,0.08));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.play-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--primary);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  transition: var(--transition);
+  animation: playPulse 2s ease infinite;
+}
+@keyframes playPulse {
+  0%,100% { box-shadow: 0 8px 32px rgba(79,70,229,0.2); }
+  50% { box-shadow: 0 8px 48px rgba(79,70,229,0.4); }
+}
+.play-btn:hover { transform: scale(1.1); }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== COURSES ===== */
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.course-card { display: flex; flex-direction: column; }
+.course-thumbnail {
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(6,182,212,0.08));
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+}
+.course-thumbnail-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+}
+.course-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  background: white;
+  color: var(--primary);
+}
+.course-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.course-title { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.course-teacher { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+.course-meta { display: flex; gap: 14px; font-size: 13px; color: var(--text-muted); }
+.course-meta-item { display: flex; align-items: center; gap: 5px; }
+.course-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.course-rating { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; }
+
+/* ===== DASHBOARD ===== */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  position: sticky;
+  top: 88px;
+}
+.sidebar-user { text-align: center; padding: 16px 0 20px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.sidebar-avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: white; position: relative; }
+.sidebar-avatar-badge { position: absolute; bottom: 0; right: 0; width: 18px; height: 18px; background: var(--emerald); border-radius: 50%; border: 2px solid var(--bg-card); }
+.sidebar-name { font-size: 16px; font-weight: 700; }
+.sidebar-level { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.sidebar-xp { margin-top: 10px; }
+.sidebar-xp-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  margin-bottom: 2px;
+}
+.sidebar-nav-link:hover { background: var(--bg-secondary); color: var(--primary); }
+.sidebar-nav-link.active { background: rgba(79,70,229,0.1); color: var(--primary); font-weight: 600; }
+[data-theme="dark"] .sidebar-nav-link.active { background: rgba(99,102,241,0.15); }
+.sidebar-nav-link i { font-size: 18px; width: 20px; text-align: center; }
+.sidebar-count { margin-right: auto; padding: 2px 8px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; background: var(--rose); color: white; }
+.dashboard-main { display: flex; flex-direction: column; gap: 24px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: var(--transition); }
+.stat-card:hover { border-color: var(--border-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-icon { width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.stat-icon-blue { background: rgba(79,70,229,0.1); color: var(--primary); }
+.stat-icon-green { background: rgba(16,185,129,0.1); color: var(--emerald); }
+.stat-icon-amber { background: rgba(245,158,11,0.1); color: var(--amber); }
+.stat-icon-purple { background: rgba(139,92,246,0.1); color: var(--accent); }
+.stat-value { font-size: 26px; font-weight: 900; }
+.stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.stat-trend { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.stat-trend.up { color: var(--emerald); }
+.stat-trend.down { color: var(--rose); }
+.dashboard-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.dash-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 24px; }
+.dash-card-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
+.lesson-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.lesson-item:last-child { border-bottom: none; }
+.lesson-icon { width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.lesson-time { font-size: 12px; color: var(--text-muted); }
+.lesson-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.timetable { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 4px; }
+.day-cell { text-align: center; }
+.day-label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+.day-block { padding: 6px 4px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 600; }
+.day-block.has-lesson { background: rgba(79,70,229,0.1); color: var(--primary); }
+.day-block.today { background: var(--primary); color: white; }
+.day-block.empty { background: var(--bg-secondary); color: var(--text-muted); }
+.grade-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.grade-item:last-child { border-bottom: none; }
+.grade-name { font-size: 14px; font-weight: 500; flex: 1; }
+.grade-score { font-size: 20px; font-weight: 900; color: var(--primary); }
+.grade-bar { flex: 1; }
+
+/* ===== VIDEO PAGE ===== */
+.video-layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+.video-player {
+  background: #000;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.video-placeholder { background: linear-gradient(135deg, #1a1a2e, #16213e); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
+.video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.video-progress { height: 4px; background: rgba(255,255,255,0.3); border-radius: var(--radius-full); cursor: pointer; }
+.video-progress-fill { height: 100%; width: 35%; background: var(--primary); border-radius: var(--radius-full); position: relative; }
+.video-progress-fill::after { content: ''; position: absolute; right: -6px; top: -4px; width: 12px; height: 12px; background: white; border-radius: 50%; }
+.video-buttons { display: flex; align-items: center; gap: 14px; }
+.video-btn { background: none; border: none; color: white; font-size: 18px; cursor: pointer; transition: var(--transition); }
+.video-btn:hover { color: var(--secondary); }
+.video-time { font-size: 13px; color: rgba(255,255,255,0.7); margin-right: auto; }
+.lessons-sidebar { display: flex; flex-direction: column; gap: 4px; max-height: 480px; overflow-y: auto; }
+.lesson-sidebar-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); cursor: pointer; transition: var(--transition); }
+.lesson-sidebar-item:hover { background: var(--bg-secondary); }
+.lesson-sidebar-item.active { background: rgba(79,70,229,0.1); }
+.lesson-num { width: 30px; height: 30px; border-radius: 50%; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.lesson-sidebar-item.active .lesson-num { background: var(--primary); color: white; }
+.lesson-sidebar-item.done .lesson-num { background: var(--emerald); color: white; }
+.lesson-sidebar-title { font-size: 13px; font-weight: 500; }
+.lesson-sidebar-dur { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.notes-area {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 14px;
+  resize: vertical;
+  min-height: 100px;
+  transition: var(--transition);
+}
+.notes-area:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+.attachment-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg-secondary); border-radius: var(--radius-md); font-size: 13px; cursor: pointer; transition: var(--transition); }
+.attachment-item:hover { background: var(--bg-tertiary); }
+.comment-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.comment-text { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+.comment-name { font-size: 14px; font-weight: 600; }
+.comment-time { font-size: 12px; color: var(--text-muted); }
+
+/* ===== EXAM ===== */
+.exam-layout { max-width: 800px; margin: 0 auto; }
+.exam-header { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 24px; margin-bottom: 24px; }
+.exam-progress-steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.exam-step { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: var(--bg-secondary); color: var(--text-muted); transition: var(--transition); border: 1px solid var(--border); }
+.exam-step.done { background: var(--emerald); color: white; border-color: var(--emerald); }
+.exam-step.current { background: var(--primary); color: white; border-color: var(--primary); }
+.timer-circle { position: relative; width: 80px; height: 80px; }
+.timer-svg { transform: rotate(-90deg); }
+.timer-track { fill: none; stroke: var(--bg-tertiary); stroke-width: 6; }
+.timer-fill { fill: none; stroke: var(--primary); stroke-width: 6; stroke-dasharray: 220; stroke-dashoffset: 55; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.timer-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; }
+.question-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 28px; margin-bottom: 16px; }
+.question-num { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 12px; }
+.question-text { font-size: 17px; font-weight: 600; margin-bottom: 24px; line-height: 1.6; }
+.answer-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 15px;
+  font-weight: 500;
+}
+.answer-option:hover { border-color: var(--primary); background: rgba(79,70,229,0.04); }
+.answer-option.selected { border-color: var(--primary); background: rgba(79,70,229,0.08); color: var(--primary); }
+.answer-option.correct { border-color: var(--emerald); background: rgba(16,185,129,0.08); color: var(--emerald); }
+.answer-option.wrong { border-color: var(--rose); background: rgba(244,63,94,0.08); color: var(--rose); }
+.answer-letter { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; border: 1px solid var(--border); }
+.answer-option.selected .answer-letter { background: var(--primary); color: white; border-color: var(--primary); }
+.exam-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.exam-result { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px; text-align: center; }
+.result-circle { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 36px; font-weight: 900; color: white; box-shadow: var(--shadow-glow); }
+
+/* ===== PRICING ===== */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pricing-card { position: relative; display: flex; flex-direction: column; }
+.pricing-card.popular { border-color: var(--primary); box-shadow: var(--shadow-glow); }
+.popular-badge { position: absolute; top: -13px; right: 50%; transform: translateX(50%); background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; padding: 4px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pricing-body { padding: 28px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.pricing-name { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.pricing-price { font-size: 48px; font-weight: 900; line-height: 1; }
+.pricing-price sup { font-size: 22px; vertical-align: top; margin-top: 10px; display: inline-block; }
+.pricing-price-period { font-size: 15px; font-weight: 400; color: var(--text-muted); }
+.pricing-features { display: flex; flex-direction: column; gap: 12px; }
+.pricing-feature { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-secondary); }
+.pricing-feature i { font-size: 16px; width: 16px; }
+.pricing-feature .check { color: var(--emerald); }
+.pricing-feature .cross { color: var(--text-muted); }
+.pricing-footer { padding: 0 28px 28px; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.testimonial-card { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.testimonial-quote { font-size: 36px; color: var(--primary); opacity: 0.3; line-height: 1; }
+.testimonial-text { font-size: 15px; color: var(--text-secondary); line-height: 1.8; flex: 1; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.testimonial-name { font-size: 15px; font-weight: 700; }
+.testimonial-role { font-size: 12px; color: var(--text-muted); }
+
+/* ===== FAQ ===== */
+.faq-list { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); }
+.faq-item:hover { border-color: var(--border-hover); }
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  gap: 16px;
+  transition: var(--transition);
+}
+.faq-question:hover { color: var(--primary); }
+.faq-icon { font-size: 20px; color: var(--primary); flex-shrink: 0; transition: transform 0.3s ease; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1), padding 0.35s ease; font-size: 15px; color: var(--text-secondary); line-height: 1.8; }
+.faq-item.open .faq-answer { max-height: 200px; padding: 0 24px 20px; }
+
+/* ===== LEADERBOARD ===== */
+.leaderboard-list { display: flex; flex-direction: column; gap: 8px; max-width: 700px; margin: 0 auto; }
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: var(--transition);
+}
+.leaderboard-item:hover { transform: translateX(-4px); border-color: var(--border-hover); }
+.leaderboard-item.rank-1 { border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.04); }
+.leaderboard-item.rank-2 { border-color: rgba(148,163,184,0.4); background: rgba(148,163,184,0.04); }
+.leaderboard-item.rank-3 { border-color: rgba(205,127,50,0.3); background: rgba(205,127,50,0.04); }
+.leaderboard-rank { font-size: 18px; font-weight: 900; width: 32px; text-align: center; }
+.rank-1 .leaderboard-rank { color: var(--amber); }
+.rank-2 .leaderboard-rank { color: #94A3B8; }
+.rank-3 .leaderboard-rank { color: #CD7F32; }
+.leaderboard-name { font-weight: 600; font-size: 15px; }
+.leaderboard-level { font-size: 12px; color: var(--text-muted); }
+.leaderboard-score { margin-right: auto; font-size: 18px; font-weight: 900; color: var(--primary); }
+.leaderboard-badge { font-size: 20px; }
+
+/* ===== CERTIFICATES ===== */
+.certificates-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 28px; }
+.certificate-card {
+  padding: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.certificate-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+.certificate-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.certificate-seal {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 20px;
+  box-shadow: 0 8px 24px rgba(79,70,229,0.3);
+}
+.certificate-title { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+.certificate-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+.certificate-date { font-size: 12px; color: var(--text-muted); padding: 6px 14px; background: var(--bg-secondary); border-radius: var(--radius-full); display: inline-block; }
+.certificate-stars { margin: 12px 0; font-size: 20px; color: var(--amber); }
+
+/* ===== PROFILE ===== */
+.profile-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
+.profile-sidebar { display: flex; flex-direction: column; gap: 20px; }
+.profile-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 28px; text-align: center; }
+.profile-avatar-large { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 900; color: white; margin: 0 auto 16px; border: 4px solid var(--bg-card); box-shadow: 0 0 0 4px var(--primary); }
+.profile-name { font-size: 20px; font-weight: 900; }
+.profile-title { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.profile-stats { display: flex; justify-content: center; gap: 24px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.profile-stat-item { text-align: center; }
+.profile-stat-value { font-size: 22px; font-weight: 900; }
+.profile-stat-label { font-size: 11px; color: var(--text-muted); }
+.profile-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.profile-badge { font-size: 24px; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; transition: var(--transition); cursor: pointer; }
+.profile-badge:hover { transform: scale(1.15); background: var(--bg-tertiary); }
+
+/* ===== AUTH ===== */
+.auth-layout { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth-left { background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px; color: white; position: relative; overflow: hidden; }
+.auth-left::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.auth-right { background: var(--bg-primary); display: flex; align-items: center; justify-content: center; padding: 48px; }
+.auth-form-wrap { width: 100%; max-width: 400px; }
+.auth-title { font-size: 28px; font-weight: 900; margin-bottom: 6px; }
+.auth-subtitle { font-size: 15px; color: var(--text-secondary); margin-bottom: 32px; }
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+.form-input:focus { outline: none; border-color: var(--primary); background: var(--bg-card); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+.form-input-wrap { position: relative; }
+.form-input-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 16px; }
+
+/* ===== FOOTER ===== */
+.footer { background: var(--bg-secondary); border-top: 1px solid var(--border); padding: 64px 0 0; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand-desc { font-size: 15px; color: var(--text-secondary); margin: 16px 0 24px; line-height: 1.8; }
+.footer-social { display: flex; gap: 10px; }
+.footer-social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+.footer-social-link:hover { background: var(--primary); color: white; border-color: var(--primary); transform: translateY(-2px); }
+.footer-heading { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-link { font-size: 14px; color: var(--text-secondary); transition: var(--transition); }
+.footer-link:hover { color: var(--primary); }
+.footer-newsletter-input { display: flex; gap: 8px; margin-top: 12px; }
+.footer-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.footer-input:focus { outline: none; border-color: var(--primary); }
+.footer-bottom { border-top: 1px solid var(--border); padding: 20px 0; display: flex; align-items: center; justify-content: space-between; }
+.footer-bottom-text { font-size: 13px; color: var(--text-muted); }
+
+/* ===== TOAST ===== */
+.toast-container { position: fixed; bottom: 80px; left: 24px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideInToast 0.3s ease;
+  min-width: 260px;
+}
+@keyframes slideInToast { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+.toast.success { border-color: rgba(16,185,129,0.3); }
+.toast.success i { color: var(--emerald); }
+.toast.info { border-color: rgba(79,70,229,0.3); }
+.toast.info i { color: var(--primary); }
+.toast.warning { border-color: rgba(245,158,11,0.3); }
+.toast.warning i { color: var(--amber); }
+
+/* ===== SKELETON ===== */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes skeleton-wave { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ===== SECTION TABS ===== */
+.page-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-full); padding: 6px; width: fit-content; margin-left: auto; margin-right: auto; }
+.page-tab { padding: 10px 20px; border-radius: var(--radius-full); font-size: 14px; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: var(--transition); }
+.page-tab.active { background: var(--bg-card); color: var(--primary); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.page-tab:hover:not(.active) { color: var(--text-primary); }
+
+/* ===== ANIMATIONS ===== */
+.animate-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== SECTION BG VARIANTS ===== */
+.bg-alt { background: var(--bg-secondary); }
+.section-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+
+/* ===== EMPTY STATE ===== */
+.empty-state { text-align: center; padding: 48px; color: var(--text-muted); }
+.empty-state-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.3; }
+.empty-state-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+.empty-state-text { font-size: 14px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .dashboard-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; display: none; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .dashboard-row { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .video-layout { grid-template-columns: 1fr; }
+  .profile-layout { grid-template-columns: 1fr; }
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-left { display: none; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .courses-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .bottom-nav { display: block; }
+  body { padding-bottom: 60px; }
+  .section { padding: 64px 0; }
+  .section-title { font-size: 26px; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .hero-cta { flex-direction: column; }
+  .hero-stats { flex-direction: row; flex-wrap: wrap; gap: 20px; }
+}
+
+/* ===== NEON EFFECTS DARK MODE ===== */
+[data-theme="dark"] .btn-primary { box-shadow: 0 4px 20px rgba(99,102,241,0.4), 0 0 0 1px rgba(99,102,241,0.2); }
+[data-theme="dark"] .btn-primary:hover { box-shadow: 0 8px 30px rgba(99,102,241,0.55), 0 0 0 1px rgba(99,102,241,0.3); }
+[data-theme="dark"] .card:hover { box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,102,241,0.15); }
+[data-theme="dark"] .pricing-card.popular { box-shadow: 0 0 40px rgba(99,102,241,0.2), 0 0 80px rgba(99,102,241,0.08); }
+[data-theme="dark"] .certificate-seal { box-shadow: 0 8px 24px rgba(99,102,241,0.4), 0 0 40px rgba(99,102,241,0.15); }
+
+/* === SECTION VISIBILITY === */
+.page-section { display: none; }
+.page-section.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-logo">نُخبة</div>
+  <p style="color:var(--text-muted);font-size:14px;">جاري التحميل...</p>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="mobile-overlay" onclick="closeMobileNav()"></div>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobile-nav">
+  <a class="mobile-nav-link" href="#" onclick="showSection('home')"><i class="fa-solid fa-house" style="width:20px"></i> الرئيسية</a>
+  <a class="mobile-nav-link" href="#" onclick="showSection('courses')"><i class="fa-solid fa-book-open" style="width:20px"></i> الكورسات</a>
+  <a class="mobile-nav-link" href="#" onclick="showSection('dashboard')"><i class="fa-solid fa-chart-line" style="width:20px"></i> لوحة التحكم</a>
+  <a class="mobile-nav-link" href="#" onclick="showSection('video')"><i class="fa-solid fa-play-circle" style="width:20px"></i> درس فيديو</a>
+  <a class="mobile-nav-link" href="#" onclick="showSection('exam')"><i class="fa-solid fa-file-pen" style="width:20px"></i> الامتحانات</a>
+  <a class="mobile-nav-link" href="#" onclick="showSection('leaderboard')"><i class="fa-solid fa-trophy" style="width:20px"></i> المتفوقون</a>
+  <a class="mobile-nav-link" href="#" onclick="showSection('certificates')"><i class="fa-solid fa-certificate" style="width:20px"></i> الشهادات</a>
+  <a class="mobile-nav-link" href="#" onclick="showSection('profile')"><i class="fa-solid fa-user" style="width:20px"></i> الملف الشخصي</a>
+  <a class="mobile-nav-link" href="#" onclick="showSection('auth')"><i class="fa-solid fa-right-to-bracket" style="width:20px"></i> تسجيل الدخول</a>
+  <div style="margin-top:auto;padding-top:20px;border-top:1px solid var(--border)">
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="closeMobileNav()"><i class="fa-solid fa-graduation-cap"></i> ابدأ الآن</button>
+  </div>
+</nav>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showSection('home')">نُخبة<span>.</span></a>
+    <div class="nav-links">
+      <a class="nav-link active" href="#" onclick="showSection('home')">الرئيسية</a>
+      <div class="mega-menu-trigger">
+        <a class="nav-link" href="#" onclick="showSection('courses')">الكورسات <i class="fa-solid fa-chevron-down" style="font-size:11px"></i></a>
+        <div class="mega-menu">
+          <a class="mega-item" href="#" onclick="showSection('courses')">
+            <div class="mega-icon" style="background:rgba(79,70,229,0.1)">📐</div>
+            <div><div class="mega-item-text">الرياضيات</div><div class="mega-item-sub">٤٨ درسًا · كل المستويات</div></div>
+          </a>
+          <a class="mega-item" href="#" onclick="showSection('courses')">
+            <div class="mega-icon" style="background:rgba(6,182,212,0.1)">⚗️</div>
+            <div><div class="mega-item-text">الكيمياء</div><div class="mega-item-sub">٣٦ درسًا · ثانوي عام</div></div>
+          </a>
+          <a class="mega-item" href="#" onclick="showSection('courses')">
+            <div class="mega-icon" style="background:rgba(16,185,129,0.1)">🔬</div>
+            <div><div class="mega-item-text">الأحياء</div><div class="mega-item-sub">٤٢ درسًا · ثانوي عام</div></div>
+          </a>
+          <a class="mega-item" href="#" onclick="showSection('courses')">
+            <div class="mega-icon" style="background:rgba(245,158,11,0.1)">⚡</div>
+            <div><div class="mega-item-text">الفيزياء</div><div class="mega-item-sub">٥٤ درسًا · ثانوي عام</div></div>
+          </a>
+          <a class="mega-item" href="#" onclick="showSection('courses')">
+            <div class="mega-icon" style="background:rgba(244,63,94,0.1)">📚</div>
+            <div><div class="mega-item-text">اللغة العربية</div><div class="mega-item-sub">٣٠ درسًا · ثانوي عام</div></div>
+          </a>
+          <a class="mega-item" href="#" onclick="showSection('courses')">
+            <div class="mega-icon" style="background:rgba(139,92,246,0.1)">🌍</div>
+            <div><div class="mega-item-text">الجغرافيا</div><div class="mega-item-sub">٢٤ درسًا · ثانوي أدبي</div></div>
+          </a>
+        </div>
+      </div>
+      <a class="nav-link" href="#" onclick="showSection('dashboard')">لوحتي</a>
+      <a class="nav-link" href="#" onclick="showSection('exam')">الامتحانات</a>
+      <a class="nav-link" href="#" onclick="showSection('leaderboard')">المتفوقون</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()"><i class="fa-solid fa-moon" id="theme-icon"></i></button>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="btn btn-secondary" href="#" onclick="showSection('auth')" style="display:none" id="login-btn-desktop">دخول</a>
+      <a class="btn btn-primary" href="#" onclick="showSection('auth')"><i class="fa-solid fa-graduation-cap"></i> ابدأ مجانًا</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== PAGE SECTIONS ===================== -->
+
+<!-- ===== HOME ===== -->
+<div class="page-section active" id="section-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <div class="hero-grid-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-dot"></div>
+          <span class="badge">🏆 منصة رقم ١ للثانوية العامة</span>
+        </div>
+        <h1 class="hero-title">
+          افتح باب<br>
+          <span class="gradient-text">التفوق الحقيقي</span><br>
+          من أي مكان
+        </h1>
+        <p class="hero-subtitle">منصة نُخبة تقدم لك تعليمًا تفاعليًا بجودة استثنائية، مع أفضل المعلمين في المملكة العربية السعودية، لتحقق درجات مرتفعة والقبول في أفضل الجامعات.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="showToast('مرحبًا بك في نُخبة! سجّل الآن وابدأ رحلتك 🚀','success')">
+            <i class="fa-solid fa-rocket"></i> ابدأ مجانًا — ١٤ يومًا
+          </button>
+          <button class="btn btn-secondary btn-lg" onclick="showSection('video')">
+            <i class="fa-solid fa-play"></i> شاهد كيف تعمل
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-value">+٨٠ألف</div>
+            <div class="hero-stat-label">طالب نشط</div>
+          </div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div>
+            <div class="hero-stat-value">٩٨٪</div>
+            <div class="hero-stat-label">معدل النجاح</div>
+          </div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div>
+            <div class="hero-stat-value">+٥٠٠</div>
+            <div class="hero-stat-label">درس تفاعلي</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-floating-card hero-floating-card-1">
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-size:16px">🎯</div>
+          <div>
+            <div style="font-size:13px;font-weight:700">درس جديد</div>
+            <div style="font-size:11px;color:var(--text-muted)">المشتقات — الآن</div>
+          </div>
+        </div>
+        <div class="hero-floating-card hero-floating-card-2">
+          <div style="color:var(--emerald);font-size:20px">✅</div>
+          <div>
+            <div style="font-size:13px;font-weight:700">اجتزت الاختبار!</div>
+            <div style="font-size:11px;color:var(--text-muted)">٩٥/١٠٠ نقطة</div>
+          </div>
+        </div>
+        <div class="hero-floating-card hero-floating-card-3" style="flex-direction:column;gap:8px;min-width:140px">
+          <div style="font-size:12px;font-weight:600;color:var(--text-muted)">تقدمك الأسبوعي</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+          <div style="font-size:13px;font-weight:700;color:var(--primary)">٧٢٪ مكتمل</div>
+        </div>
+        <div class="hero-card-main">
+          <div class="hero-video-preview">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a1a2e,#0f3460);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
+              <div style="font-size:48px">📐</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:13px">حساب التكامل — الدرس ٧</div>
+            </div>
+            <div class="play-btn" style="position:relative;z-index:2"><i class="fa-solid fa-play" style="margin-right:-3px"></i></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding-top:4px">
+            <div class="avatar avatar-gradient" style="width:36px;height:36px;font-size:13px">أح</div>
+            <div>
+              <div style="font-size:14px;font-weight:700">أ. أحمد الشمري</div>
+              <div style="font-size:12px;color:var(--text-muted)">مادة الرياضيات — ٢٣ ألف مشترك</div>
+            </div>
+            <div class="stars" style="margin-right:auto">★ ٤.٩</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUSTED BY -->
+  <section class="section-sm bg-alt">
+    <div class="container" style="text-align:center">
+      <p style="font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:28px">يثق بنا طلاب من أفضل مدارس المملكة</p>
+      <div style="display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap;opacity:0.5">
+        <div style="font-size:18px;font-weight:900">الرياض</div>
+        <div style="font-size:18px;font-weight:900">جدة</div>
+        <div style="font-size:18px;font-weight:900">الدمام</div>
+        <div style="font-size:18px;font-weight:900">مكة</div>
+        <div style="font-size:18px;font-weight:900">المدينة</div>
+        <div style="font-size:18px;font-weight:900">الخبر</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge" style="margin-bottom:12px">💎 خطط الاشتراك</span>
+        <h2 class="section-title">استثمر في <span class="gradient-text">مستقبلك</span></h2>
+        <p class="section-subtitle">اختر الخطة المناسبة لك وابدأ رحلتك نحو التفوق</p>
+      </div>
+      <div class="pricing-grid animate-on-scroll">
+        <div class="card pricing-card">
+          <div class="pricing-body">
+            <div>
+              <div class="pricing-name">الباقة الأساسية</div>
+              <div class="pricing-price" style="margin:8px 0"><sup>ر.س</sup>٤٩<span class="pricing-price-period">/شهر</span></div>
+              <p style="font-size:14px;color:var(--text-muted)">مثالية للبداية</p>
+            </div>
+            <div class="pricing-features">
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> الوصول لـ ٣ مواد</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> ٥٠ درسًا فيديو</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> اختبارات أسبوعية</div>
+              <div class="pricing-feature"><i class="fa-solid fa-xmark cross"></i> <span style="color:var(--text-muted)">جلسات مباشرة</span></div>
+              <div class="pricing-feature"><i class="fa-solid fa-xmark cross"></i> <span style="color:var(--text-muted)">تواصل مع المعلم</span></div>
+            </div>
+          </div>
+          <div class="pricing-footer">
+            <button class="btn btn-secondary" style="width:100%;justify-content:center" onclick="showToast('سيتم تحويلك لإتمام الاشتراك','info')">ابدأ الآن</button>
+          </div>
+        </div>
+        <div class="card pricing-card popular">
+          <div class="popular-badge">⭐ الأكثر شيوعًا</div>
+          <div class="pricing-body">
+            <div>
+              <div class="pricing-name" style="color:var(--primary)">باقة النخبة</div>
+              <div class="pricing-price" style="margin:8px 0;color:var(--primary)"><sup>ر.س</sup>١٢٩<span class="pricing-price-period">/شهر</span></div>
+              <p style="font-size:14px;color:var(--text-muted)">الأفضل للتفوق</p>
+            </div>
+            <div class="pricing-features">
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> جميع المواد</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> +٥٠٠ درس فيديو</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> اختبارات يومية</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> ٤ جلسات مباشرة/شهر</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> تواصل مع المعلم</div>
+            </div>
+          </div>
+          <div class="pricing-footer">
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('ممتاز! ستحصل على أفضل تجربة تعليمية 🎉','success')"><i class="fa-solid fa-crown"></i> اشترك الآن</button>
+          </div>
+        </div>
+        <div class="card pricing-card">
+          <div class="pricing-body">
+            <div>
+              <div class="pricing-name">باقة الأسرة</div>
+              <div class="pricing-price" style="margin:8px 0"><sup>ر.س</sup>٢٤٩<span class="pricing-price-period">/شهر</span></div>
+              <p style="font-size:14px;color:var(--text-muted)">لـ ٣ طلاب معًا</p>
+            </div>
+            <div class="pricing-features">
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> ٣ حسابات طلاب</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> جميع مميزات النخبة</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> تقرير للوالدين</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> جلسات خاصة نامحدودة</div>
+              <div class="pricing-feature"><i class="fa-solid fa-check check"></i> أولوية في الدعم</div>
+            </div>
+          </div>
+          <div class="pricing-footer">
+            <button class="btn btn-secondary" style="width:100%;justify-content:center" onclick="showToast('سيتم تحويلك لإتمام الاشتراك','info')">ابدأ الآن</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section bg-alt">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge" style="margin-bottom:12px">💬 آراء الطلاب</span>
+        <h2 class="section-title">ماذا يقول <span class="gradient-text">طلابنا؟</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="card testimonial-card animate-on-scroll">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-text">بفضل نُخبة حصلت على ٩٨٪ في الرياضيات! شرح المعلم أحمد رائع جدًا وطريقة التدريس تفاعلية ومشوقة. أنصح كل طالب ثانوية بالانضمام.</div>
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-author">
+            <div class="avatar avatar-gradient">سم</div>
+            <div>
+              <div class="testimonial-name">سلمى محمد</div>
+              <div class="testimonial-role">طالبة — الثانوية العامة ٢٠٢٤</div>
+            </div>
+          </div>
+        </div>
+        <div class="card testimonial-card animate-on-scroll">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-text">المنصة غيّرت مستواي الدراسي كليًا. كنت أحصل على ٦٠٪ والآن بعد ٣ أشهر أحصل على ٩٢٪ باستمرار. الأدوات والاختبارات التدريبية رائعة.</div>
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:linear-gradient(135deg,var(--secondary),var(--emerald));color:white">عف</div>
+            <div>
+              <div class="testimonial-name">عمر الفيصل</div>
+              <div class="testimonial-role">طالب — الثانوية العامة ٢٠٢٤</div>
+            </div>
+          </div>
+        </div>
+        <div class="card testimonial-card animate-on-scroll">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-text">ما يميز نُخبة هو الشرح التفصيلي لكل مسألة وإمكانية التواصل مع المعلم مباشرة. شعرت كأن لدي معلم خاص بأسعار مناسبة جدًا.</div>
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:linear-gradient(135deg,var(--amber),var(--rose));color:white">نع</div>
+            <div>
+              <div class="testimonial-name">نورا العتيبي</div>
+              <div class="testimonial-role">طالبة — الثانوية العامة ٢٠٢٤</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge" style="margin-bottom:12px">❓ الأسئلة الشائعة</span>
+        <h2 class="section-title">لديك <span class="gradient-text">سؤال؟</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>هل يمكنني تجربة المنصة قبل الاشتراك؟</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">نعم! نوفر تجربة مجانية لمدة ١٤ يومًا كاملة بدون الحاجة لبطاقة ائتمانية. ستتمكن من الوصول لجميع مميزات الباقة الأساسية خلال هذه الفترة.</div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>هل الدروس مسجلة أم مباشرة فقط؟</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">توفر المنصة كلا النوعين! لدينا مكتبة ضخمة من الدروس المسجلة التي يمكنك مشاهدتها في أي وقت، بالإضافة إلى جلسات مباشرة مع المعلمين حسب الباقة.</div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>ما هي المواد المتاحة حاليًا؟</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">نغطي حاليًا: الرياضيات، الفيزياء، الكيمياء، الأحياء، اللغة العربية، الإنجليزية، التاريخ، والجغرافيا. ونعمل على إضافة مواد جديدة باستمرار.</div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>هل يمكنني الاشتراك وإلغاؤه في أي وقت؟</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">بالطبع! اشتراكك شهري قابل للإلغاء في أي وقت دون أي رسوم إضافية أو التزامات طويلة المدى. نريدك أن تكون مرتاحًا تمامًا.</div>
+        </div>
+        <div class="faq-item animate-on-scroll">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>كيف أتواصل مع المعلم؟</span>
+            <i class="fa-solid fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">في باقة النخبة والأسرة، يمكنك التواصل مع المعلم عبر نظام المحادثات المدمج داخل المنصة، وطرح أسئلتك مباشرة على الدروس، والحجز في جلسات مباشرة.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo" style="font-size:26px;margin-bottom:4px">نُخبة<span style="color:var(--text-primary);-webkit-text-fill-color:var(--text-primary)">.</span></div>
+          <p class="footer-brand-desc">منصة نُخبة التعليمية — الوجهة الأولى لطلاب الثانوية العامة الساعين للتميز والتفوق الأكاديمي في المملكة العربية السعودية.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-social-link"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="footer-social-link"><i class="fab fa-snapchat"></i></a>
+            <a href="#" class="footer-social-link"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">روابط سريعة</div>
+          <div class="footer-links">
+            <a class="footer-link" href="#" onclick="showSection('home')">الرئيسية</a>
+            <a class="footer-link" href="#" onclick="showSection('courses')">الكورسات</a>
+            <a class="footer-link" href="#" onclick="showSection('dashboard')">لوحة الطالب</a>
+            <a class="footer-link" href="#" onclick="showSection('leaderboard')">المتفوقون</a>
+            <a class="footer-link" href="#">عن نُخبة</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">الدعم</div>
+          <div class="footer-links">
+            <a class="footer-link" href="#">مركز المساعدة</a>
+            <a class="footer-link" href="#">الأسئلة الشائعة</a>
+            <a class="footer-link" href="#">تواصل معنا</a>
+            <a class="footer-link" href="#">سياسة الخصوصية</a>
+            <a class="footer-link" href="#">الشروط والأحكام</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">النشرة البريدية</div>
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:4px">اشترك لتصلك أحدث الدروس والعروض حصريًا</p>
+          <div class="footer-newsletter-input">
+            <input class="footer-input" type="email" placeholder="بريدك الإلكتروني">
+            <button class="btn btn-primary" style="padding:10px 16px;flex-shrink:0" onclick="showToast('تم الاشتراك في النشرة البريدية ✉️','success')"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+          <div style="margin-top:20px">
+            <div class="footer-heading" style="margin-bottom:12px">حمّل التطبيق</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-secondary" style="padding:8px 14px;font-size:13px"><i class="fab fa-apple"></i> App Store</button>
+              <button class="btn btn-secondary" style="padding:8px 14px;font-size:13px"><i class="fab fa-google-play"></i> Google Play</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-bottom-text">© ٢٠٢٥ نُخبة. جميع الحقوق محفوظة.</p>
+        <p class="footer-bottom-text">صُنع بـ ❤️ في المملكة العربية السعودية</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== COURSES PAGE ===== -->
+<div class="page-section" id="section-courses">
+  <div style="height:var(--nav-height)"></div>
+  <section class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge" style="margin-bottom:12px">📚 مكتبة الدروس</span>
+        <h2 class="section-title">اكتشف <span class="gradient-text">كورساتنا</span></h2>
+        <p class="section-subtitle">+٥٠٠ درس تفاعلي بجودة تصويرية عالية وشرح احترافي</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:32px">
+        <button class="btn btn-primary" style="padding:8px 18px;font-size:13px">الكل</button>
+        <button class="btn btn-secondary" style="padding:8px 18px;font-size:13px">الرياضيات</button>
+        <button class="btn btn-secondary" style="padding:8px 18px;font-size:13px">الفيزياء</button>
+        <button class="btn btn-secondary" style="padding:8px 18px;font-size:13px">الكيمياء</button>
+        <button class="btn btn-secondary" style="padding:8px 18px;font-size:13px">الأحياء</button>
+        <button class="btn btn-secondary" style="padding:8px 18px;font-size:13px">اللغة العربية</button>
+      </div>
+      <div class="courses-grid">
+        <!-- Course 1 -->
+        <div class="card course-card animate-on-scroll" onclick="showSection('video')">
+          <div class="course-thumbnail" style="background:linear-gradient(135deg,rgba(79,70,229,0.15),rgba(139,92,246,0.1))">
+            <span style="position:relative;z-index:1">📐</span>
+            <div class="course-thumbnail-overlay"></div>
+            <div class="course-badge">جديد</div>
+          </div>
+          <div class="course-body">
+            <div style="display:flex;gap:6px"><span class="tag tag-blue">رياضيات</span><span class="tag tag-amber">ثانوي ٣</span></div>
+            <div class="course-title">حساب التفاضل والتكامل — الدورة الشاملة</div>
+            <div class="course-teacher">
+              <div class="avatar avatar-gradient" style="width:28px;height:28px;font-size:11px">أح</div>
+              <span>أ. أحمد الشمري</span>
+            </div>
+            <div class="course-meta">
+              <span class="course-meta-item"><i class="fa-solid fa-play-circle"></i> ٤٨ درسًا</span>
+              <span class="course-meta-item"><i class="fa-regular fa-clock"></i> ٣٦ ساعة</span>
+              <span class="course-meta-item"><i class="fa-solid fa-users"></i> ١٢ ألف</span>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:6px"><span>التقدم</span><span>٧٢٪</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+            </div>
+            <div class="course-footer">
+              <div class="course-rating"><span class="stars">★</span> ٤.٩ <span style="color:var(--text-muted)">(٢.٣ ألف)</span></div>
+              <button class="btn btn-primary" style="padding:8px 16px;font-size:13px">متابعة</button>
+            </div>
+          </div>
+        </div>
+        <!-- Course 2 -->
+        <div class="card course-card animate-on-scroll" onclick="showSection('video')">
+          <div class="course-thumbnail" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(16,185,129,0.1))">
+            <span style="position:relative;z-index:1">⚗️</span>
+            <div class="course-thumbnail-overlay"></div>
+            <div class="course-badge" style="color:var(--emerald)">مميز</div>
+          </div>
+          <div class="course-body">
+            <div style="display:flex;gap:6px"><span class="tag tag-green">كيمياء</span><span class="tag tag-amber">ثانوي ٣</span></div>
+            <div class="course-title">الكيمياء العضوية — مستوى متقدم</div>
+            <div class="course-teacher">
+              <div class="avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,var(--secondary),var(--emerald));color:white">رم</div>
+              <span>أ. رنا المنصور</span>
+            </div>
+            <div class="course-meta">
+              <span class="course-meta-item"><i class="fa-solid fa-play-circle"></i> ٣٦ درسًا</span>
+              <span class="course-meta-item"><i class="fa-regular fa-clock"></i> ٢٨ ساعة</span>
+              <span class="course-meta-item"><i class="fa-solid fa-users"></i> ٨ آلاف</span>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:6px"><span>التقدم</span><span>٤٠٪</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+            </div>
+            <div class="course-footer">
+              <div class="course-rating"><span class="stars">★</span> ٤.٨ <span style="color:var(--text-muted)">(١.٨ ألف)</span></div>
+              <button class="btn btn-primary" style="padding:8px 16px;font-size:13px">متابعة</button>
+            </div>
+          </div>
+        </div>
+        <!-- Course 3 -->
+        <div class="card course-card animate-on-scroll" onclick="showSection('video')">
+          <div class="course-thumbnail" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(244,63,94,0.1))">
+            <span style="position:relative;z-index:1">⚡</span>
+            <div class="course-thumbnail-overlay"></div>
+          </div>
+          <div class="course-body">
+            <div style="display:flex;gap:6px"><span class="tag tag-amber">فيزياء</span><span class="tag tag-rose">ثانوي ٢</span></div>
+            <div class="course-title">ميكانيكا نيوتن والحركة الدورانية</div>
+            <div class="course-teacher">
+              <div class="avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,var(--amber),var(--rose));color:white">خع</div>
+              <span>أ. خالد العمري</span>
+            </div>
+            <div class="course-meta">
+              <span class="course-meta-item"><i class="fa-solid fa-play-circle"></i> ٢٤ درسًا</span>
+              <span class="course-meta-item"><i class="fa-regular fa-clock"></i> ١٨ ساعة</span>
+              <span class="course-meta-item"><i class="fa-solid fa-users"></i> ٦ آلاف</span>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:6px"><span>التقدم</span><span>٠٪</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+            </div>
+            <div class="course-footer">
+              <div class="course-rating"><span class="stars">★</span> ٤.٧ <span style="color:var(--text-muted)">(٩٨٠)</span></div>
+              <button class="btn btn-primary" style="padding:8px 16px;font-size:13px">ابدأ</button>
+            </div>
+          </div>
+        </div>
+        <!-- Skeleton Cards -->
+        <div class="card" style="padding:20px;animation:fadeIn 0.5s ease">
+          <div class="skeleton" style="width:100%;aspect-ratio:16/9;margin-bottom:16px"></div>
+          <div class="skeleton" style="width:60%;height:14px;margin-bottom:10px"></div>
+          <div class="skeleton" style="width:80%;height:18px;margin-bottom:8px"></div>
+          <div class="skeleton" style="width:40%;height:14px;margin-bottom:14px"></div>
+          <div class="skeleton" style="width:100%;height:6px"></div>
+        </div>
+        <div class="card" style="padding:20px;animation:fadeIn 0.5s ease 0.1s both">
+          <div class="skeleton" style="width:100%;aspect-ratio:16/9;margin-bottom:16px"></div>
+          <div class="skeleton" style="width:50%;height:14px;margin-bottom:10px"></div>
+          <div class="skeleton" style="width:90%;height:18px;margin-bottom:8px"></div>
+          <div class="skeleton" style="width:35%;height:14px;margin-bottom:14px"></div>
+          <div class="skeleton" style="width:100%;height:6px"></div>
+        </div>
+        <div class="card" style="padding:20px;animation:fadeIn 0.5s ease 0.2s both">
+          <div class="skeleton" style="width:100%;aspect-ratio:16/9;margin-bottom:16px"></div>
+          <div class="skeleton" style="width:55%;height:14px;margin-bottom:10px"></div>
+          <div class="skeleton" style="width:75%;height:18px;margin-bottom:8px"></div>
+          <div class="skeleton" style="width:45%;height:14px;margin-bottom:14px"></div>
+          <div class="skeleton" style="width:100%;height:6px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="page-section" id="section-dashboard">
+  <div style="height:var(--nav-height)"></div>
+  <section class="section-sm">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h1 style="font-size:26px;font-weight:900">أهلًا، سلمى 👋</h1>
+          <p style="color:var(--text-secondary);font-size:14px">الأحد، ٢٤ مايو ٢٠٢٥ — أنت رائعة!</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-secondary" onclick="showToast('جارٍ تحديث البيانات...','info')"><i class="fa-solid fa-rotate"></i> تحديث</button>
+          <button class="btn btn-primary" onclick="showSection('exam')"><i class="fa-solid fa-file-pen"></i> ابدأ اختبارًا</button>
+        </div>
+      </div>
+      <div class="dashboard-layout">
+        <!-- SIDEBAR -->
+        <div class="sidebar" style="display:block">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar">
+              سم
+              <div class="sidebar-avatar-badge"></div>
+            </div>
+            <div class="sidebar-name">سلمى محمد</div>
+            <div class="sidebar-level">المستوى ١٢ — نُخبوي ⭐</div>
+            <div class="sidebar-xp">
+              <div class="sidebar-xp-label"><span>XP</span><span>٢٣٥٠/٣٠٠٠</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+            </div>
+          </div>
+          <a class="sidebar-nav-link active" href="#" onclick="showSection('dashboard')"><i class="fa-solid fa-chart-line"></i> لوحة التحكم</a>
+          <a class="sidebar-nav-link" href="#" onclick="showSection('courses')"><i class="fa-solid fa-book-open"></i> كورساتي</a>
+          <a class="sidebar-nav-link" href="#" onclick="showSection('video')"><i class="fa-solid fa-play-circle"></i> متابعة الدراسة</a>
+          <a class="sidebar-nav-link" href="#" onclick="showSection('exam')"><i class="fa-solid fa-file-pen"></i> الاختبارات <span class="sidebar-count">٣</span></a>
+          <a class="sidebar-nav-link" href="#" onclick="showSection('leaderboard')"><i class="fa-solid fa-trophy"></i> المتفوقون</a>
+          <a class="sidebar-nav-link" href="#" onclick="showSection('certificates')"><i class="fa-solid fa-certificate"></i> شهاداتي</a>
+          <a class="sidebar-nav-link" href="#" onclick="showSection('profile')"><i class="fa-solid fa-user"></i> ملفي الشخصي</a>
+          <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+            <a class="sidebar-nav-link" href="#"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+            <a class="sidebar-nav-link" href="#" style="color:var(--rose)" onclick="showToast('تم تسجيل الخروج بنجاح','info')"><i class="fa-solid fa-right-from-bracket"></i> خروج</a>
+          </div>
+        </div>
+        <!-- MAIN CONTENT -->
+        <div class="dashboard-main">
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-blue"><i class="fa-solid fa-play-circle"></i></div>
+              <div class="stat-value">٣٦</div>
+              <div class="stat-label">درسًا مكتملًا</div>
+              <div class="stat-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +٤ هذا الأسبوع</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-green"><i class="fa-solid fa-clock"></i></div>
+              <div class="stat-value">٤٨</div>
+              <div class="stat-label">ساعة دراسية</div>
+              <div class="stat-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +٦ هذا الأسبوع</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-amber"><i class="fa-solid fa-star"></i></div>
+              <div class="stat-value">٩٢٪</div>
+              <div class="stat-label">متوسط الدرجات</div>
+              <div class="stat-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +٣٪ هذا الشهر</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-icon-purple"><i class="fa-solid fa-fire"></i></div>
+              <div class="stat-value">١٤</div>
+              <div class="stat-label">يومًا متتاليًا</div>
+              <div class="stat-trend up"><i class="fa-solid fa-fire" style="color:var(--rose)"></i> استمر!</div>
+            </div>
+          </div>
+          <!-- Row 1 -->
+          <div class="dashboard-row">
+            <div class="dash-card">
+              <div class="dash-card-title">
+                الدروس القادمة
+                <span class="tag tag-blue">اليوم</span>
+              </div>
+              <div class="lesson-item">
+                <div class="lesson-icon" style="background:rgba(79,70,229,0.1);font-size:20px">📐</div>
+                <div style="flex:1">
+                  <div class="lesson-name">التكامل المحدود — مسائل متقدمة</div>
+                  <div class="lesson-time"><i class="fa-regular fa-clock"></i> اليوم — ٤:٠٠ م</div>
+                </div>
+                <button class="btn btn-primary" style="padding:6px 14px;font-size:12px" onclick="showSection('video')">ادخل</button>
+              </div>
+              <div class="lesson-item">
+                <div class="lesson-icon" style="background:rgba(6,182,212,0.1);font-size:20px">⚗️</div>
+                <div style="flex:1">
+                  <div class="lesson-name">روابط الكيمياء العضوية</div>
+                  <div class="lesson-time"><i class="fa-regular fa-clock"></i> غدًا — ٣:٠٠ م</div>
+                </div>
+                <button class="btn btn-secondary" style="padding:6px 14px;font-size:12px">تذكير</button>
+              </div>
+              <div class="lesson-item">
+                <div class="lesson-icon" style="background:rgba(245,158,11,0.1);font-size:20px">⚡</div>
+                <div style="flex:1">
+                  <div class="lesson-name">قوانين نيوتن التطبيقية</div>
+                  <div class="lesson-time"><i class="fa-regular fa-clock"></i> الثلاثاء — ٥:٠٠ م</div>
+                </div>
+                <button class="btn btn-secondary" style="padding:6px 14px;font-size:12px">تذكير</button>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-title">الجدول الأسبوعي</div>
+              <div class="timetable">
+                <div class="day-cell"><div class="day-label">أحد</div><div class="day-block today">رياضيات</div></div>
+                <div class="day-cell"><div class="day-label">إثنين</div><div class="day-block has-lesson">كيمياء</div></div>
+                <div class="day-cell"><div class="day-label">ثلاثاء</div><div class="day-block has-lesson">فيزياء</div></div>
+                <div class="day-cell"><div class="day-label">أربعاء</div><div class="day-block empty">—</div></div>
+                <div class="day-cell"><div class="day-label">خميس</div><div class="day-block has-lesson">رياضيات</div></div>
+                <div class="day-cell"><div class="day-label">جمعة</div><div class="day-block empty">—</div></div>
+                <div class="day-cell"><div class="day-label">سبت</div><div class="day-block has-lesson">مراجعة</div></div>
+              </div>
+              <div style="margin-top:20px">
+                <div class="dash-card-title" style="font-size:14px">تقدم الكورسات</div>
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>الرياضيات</span><span style="font-weight:700;color:var(--primary)">٧٢٪</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>الكيمياء</span><span style="font-weight:700;color:var(--secondary)">٤٠٪</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:40%;background:linear-gradient(90deg,var(--secondary),var(--emerald))"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>الفيزياء</span><span style="font-weight:700;color:var(--amber)">١٥٪</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:15%;background:linear-gradient(90deg,var(--amber),var(--rose))"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Grades -->
+          <div class="dash-card">
+            <div class="dash-card-title">
+              آخر الدرجات والاختبارات
+              <button class="btn btn-secondary" style="padding:6px 14px;font-size:12px" onclick="showSection('exam')">عرض الكل</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-lg);padding:16px;text-align:center">
+                <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">اختبار المشتقات</div>
+                <div style="font-size:36px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent">٩٥</div>
+                <div style="font-size:11px;color:var(--emerald);font-weight:600">ممتاز</div>
+              </div>
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-lg);padding:16px;text-align:center">
+                <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">كيمياء عضوية</div>
+                <div style="font-size:36px;font-weight:900;background:linear-gradient(135deg,var(--secondary),var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent">٨٧</div>
+                <div style="font-size:11px;color:var(--emerald);font-weight:600">جيد جدًا</div>
+              </div>
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-lg);padding:16px;text-align:center">
+                <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">قوانين نيوتن</div>
+                <div style="font-size:36px;font-weight:900;background:linear-gradient(135deg,var(--amber),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent">٧٨</div>
+                <div style="font-size:11px;color:var(--amber);font-weight:600">جيد</div>
+              </div>
+              <div style="background:var(--bg-secondary);border-radius:var(--radius-lg);padding:16px;text-align:center">
+                <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">التكامل</div>
+                <div style="font-size:36px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--primary));-webkit-background-clip:text;-webkit-text-fill-color:transparent">٩٢</div>
+                <div style="font-size:11px;color:var(--emerald);font-weight:600">ممتاز</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== VIDEO LESSON ===== -->
+<div class="page-section" id="section-video">
+  <div style="height:var(--nav-height)"></div>
+  <section class="section-sm">
+    <div class="container">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <button class="btn btn-ghost" onclick="showSection('courses')"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+        <div style="font-size:14px;color:var(--text-muted)">الرياضيات / حساب التفاضل / الدرس ٧</div>
+        <div style="margin-right:auto;display:flex;gap:8px">
+          <button class="btn btn-secondary" style="padding:8px 14px;font-size:13px" onclick="showToast('تم الإضافة للمفضلة ❤️','success')"><i class="fa-regular fa-heart"></i></button>
+          <button class="btn btn-secondary" style="padding:8px 14px;font-size:13px" onclick="showToast('تم النسخ!','info')"><i class="fa-regular fa-share-from-square"></i> مشاركة</button>
+        </div>
+      </div>
+      <div class="video-layout">
+        <div>
+          <!-- Player -->
+          <div class="video-player">
+            <div class="video-placeholder">
+              <div style="font-size:64px">📐</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:14px">الدرس ٧ — التكامل المحدود</div>
+            </div>
+            <div class="video-controls">
+              <div class="video-progress" onclick="showToast('جارٍ التشغيل من هذه النقطة','info')">
+                <div class="video-progress-fill"></div>
+              </div>
+              <div class="video-buttons">
+                <button class="video-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="video-btn" onclick="showToast('جارٍ التشغيل...','info')"><i class="fa-solid fa-circle-play" style="font-size:28px;color:white"></i></button>
+                <button class="video-btn"><i class="fa-solid fa-forward-step"></i></button>
+                <span class="video-time">١٢:٣٤ / ٣٥:٠٠</span>
+                <button class="video-btn"><i class="fa-solid fa-volume-high"></i></button>
+                <button class="video-btn"><i class="fa-solid fa-gear"></i></button>
+                <button class="video-btn"><i class="fa-solid fa-expand"></i></button>
+              </div>
+            </div>
+          </div>
+          <!-- Info -->
+          <div style="margin-top:20px">
+            <h2 style="font-size:20px;font-weight:900;margin-bottom:8px">الدرس ٧ — التكامل المحدود وتطبيقاته العملية</h2>
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="avatar avatar-gradient" style="width:36px;height:36px;font-size:13px">أح</div>
+                <span style="font-size:14px;font-weight:600">أ. أحمد الشمري</span>
+              </div>
+              <span class="tag tag-blue">رياضيات</span>
+              <span class="tag tag-green">ثانوي ٣</span>
+              <div style="font-size:13px;color:var(--text-muted);margin-right:auto"><i class="fa-regular fa-eye"></i> ١٢,٣٤٥ مشاهدة</div>
+            </div>
+          </div>
+          <!-- Tabs -->
+          <div style="display:flex;gap:4px;margin-top:24px;border-bottom:1px solid var(--border);padding-bottom:0">
+            <button class="btn btn-ghost active" style="border-bottom:2px solid var(--primary);border-radius:0;padding-bottom:14px;color:var(--primary)">الملاحظات</button>
+            <button class="btn btn-ghost">المرفقات</button>
+            <button class="btn btn-ghost">التعليقات <span class="tag tag-blue" style="padding:2px 7px">١٤</span></button>
+          </div>
+          <!-- Notes -->
+          <div style="margin-top:20px">
+            <div style="display:flex;gap:10px;margin-bottom:12px">
+              <div class="avatar avatar-gradient" style="width:36px;height:36px;font-size:13px;flex-shrink:0">سم</div>
+              <textarea class="notes-area" placeholder="أضف ملاحظاتك هنا... يمكنك الاستعانة بها لاحقًا 📝" rows="3"></textarea>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary" style="padding:8px 16px;font-size:13px" onclick="showToast('تم حفظ الملاحظة ✅','success')"><i class="fa-solid fa-floppy-disk"></i> حفظ</button>
+              <button class="btn btn-secondary" style="padding:8px 16px;font-size:13px" onclick="showToast('تم تصدير الملاحظات PDF','info')"><i class="fa-solid fa-file-pdf"></i> تصدير PDF</button>
+            </div>
+          </div>
+          <!-- Attachments -->
+          <div style="margin-top:24px">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:12px">المرفقات</h3>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="attachment-item" onclick="showToast('جارٍ تحميل الملف...','info')">
+                <i class="fa-solid fa-file-pdf" style="color:var(--rose);font-size:20px"></i>
+                <span style="flex:1;font-weight:500">ملخص الدرس ٧ — التكامل المحدود.pdf</span>
+                <span style="color:var(--text-muted);font-size:12px">٢.٣ MB</span>
+                <i class="fa-solid fa-download" style="color:var(--primary)"></i>
+              </div>
+              <div class="attachment-item" onclick="showToast('جارٍ تحميل الملف...','info')">
+                <i class="fa-solid fa-file-excel" style="color:var(--emerald);font-size:20px"></i>
+                <span style="flex:1;font-weight:500">تمارين التكامل المحدود.xlsx</span>
+                <span style="color:var(--text-muted);font-size:12px">٥٦٠ KB</span>
+                <i class="fa-solid fa-download" style="color:var(--primary)"></i>
+              </div>
+            </div>
+          </div>
+          <!-- Comments -->
+          <div style="margin-top:24px">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">التعليقات (١٤)</h3>
+            <div class="comment-item">
+              <div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,var(--secondary),var(--emerald));color:white;font-size:12px;flex-shrink:0">عف</div>
+              <div>
+                <div style="display:flex;gap:10px;align-items:baseline"><span class="comment-name">عمر الفيصل</span><span class="comment-time">منذ ٣ ساعات</span></div>
+                <div class="comment-text">شرح رائع جدًا يا أستاذ! لكن عندي سؤال في مسألة ٤، كيف وصلنا للجواب هذا؟</div>
+                <button class="btn btn-ghost" style="font-size:12px;padding:4px 8px;margin-top:4px"><i class="fa-regular fa-heart"></i> ٨ إعجاب</button>
+              </div>
+            </div>
+            <div class="comment-item">
+              <div class="avatar avatar-gradient" style="width:36px;height:36px;font-size:12px;flex-shrink:0">أح</div>
+              <div>
+                <div style="display:flex;gap:10px;align-items:baseline"><span class="comment-name">أ. أحمد الشمري</span><span class="comment-time">منذ ٢ ساعات</span><span class="tag tag-blue" style="font-size:10px">المعلم</span></div>
+                <div class="comment-text">أهلًا عمر! في مسألة ٤ نستخدم قاعدة الجمع للتكاملات، سأشرحها في الدرس القادم بالتفصيل إن شاء الله.</div>
+                <button class="btn btn-ghost" style="font-size:12px;padding:4px 8px;margin-top:4px"><i class="fa-regular fa-heart"></i> ١٥ إعجاب</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Lessons Sidebar -->
+        <div class="dash-card" style="position:sticky;top:88px">
+          <div class="dash-card-title" style="margin-bottom:12px">
+            قائمة الدروس
+            <span style="font-size:12px;color:var(--text-muted);font-weight:400">٧/٤٨</span>
+          </div>
+          <div class="lessons-sidebar">
+            <div class="lesson-sidebar-item done"><div class="lesson-num"><i class="fa-solid fa-check" style="font-size:10px"></i></div><div><div class="lesson-sidebar-title">مقدمة التفاضل والتكامل</div><div class="lesson-sidebar-dur">٢٢ دقيقة</div></div></div>
+            <div class="lesson-sidebar-item done"><div class="lesson-num"><i class="fa-solid fa-check" style="font-size:10px"></i></div><div><div class="lesson-sidebar-title">المشتقات الأساسية</div><div class="lesson-sidebar-dur">٣٥ دقيقة</div></div></div>
+            <div class="lesson-sidebar-item done"><div class="lesson-num"><i class="fa-solid fa-check" style="font-size:10px"></i></div><div><div class="lesson-sidebar-title">قواعد المشتقات</div><div class="lesson-sidebar-dur">٤٢ دقيقة</div></div></div>
+            <div class="lesson-sidebar-item done"><div class="lesson-num"><i class="fa-solid fa-check" style="font-size:10px"></i></div><div><div class="lesson-sidebar-title">المشتق الثاني</div><div class="lesson-sidebar-dur">٢٨ دقيقة</div></div></div>
+            <div class="lesson-sidebar-item done"><div class="lesson-num"><i class="fa-solid fa-check" style="font-size:10px"></i></div><div><div class="lesson-sidebar-title">تطبيقات المشتقات</div><div class="lesson-sidebar-dur">٥٠ دقيقة</div></div></div>
+            <div class="lesson-sidebar-item done"><div class="lesson-num"><i class="fa-solid fa-check" style="font-size:10px"></i></div><div><div class="lesson-sidebar-title">مقدمة التكامل</div><div class="lesson-sidebar-dur">٣٨ دقيقة</div></div></div>
+            <div class="lesson-sidebar-item active"><div class="lesson-num">٧</div><div><div class="lesson-sidebar-title">التكامل المحدود وتطبيقاته</div><div class="lesson-sidebar-dur">٣٥ دقيقة</div></div></div>
+            <div class="lesson-sidebar-item"><div class="lesson-num">٨</div><div><div class="lesson-sidebar-title">التكامل بالتعويض</div><div class="lesson-sidebar-dur">٤٠ دقيقة</div></div></div>
+            <div class="lesson-sidebar-item"><div class="lesson-num">٩</div><div><div class="lesson-sidebar-title">مسائل التكامل المتقدمة</div><div class="lesson-sidebar-dur">٤٨ دقيقة</div></div></div>
+          </div>
+          <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">التقدم في الكورس</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+            <div style="font-size:12px;font-weight:700;color:var(--primary);margin-top:6px">٧٢٪ — ٣٦ درسًا متبقيًا</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== EXAM ===== -->
+<div class="page-section" id="section-exam">
+  <div style="height:var(--nav-height)"></div>
+  <section class="section-sm">
+    <div class="container">
+      <div class="exam-layout">
+        <!-- Header -->
+        <div class="exam-header">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
+            <div>
+              <h2 style="font-size:18px;font-weight:900">اختبار — المشتقات والتكامل</h2>
+              <div style="font-size:13px;color:var(--text-muted)">الرياضيات · ثانوي ٣ · ١٠ أسئلة</div>
+            </div>
+            <div style="text-align:center">
+              <div class="timer-circle">
+                <svg class="timer-svg" width="80" height="80">
+                  <circle class="timer-track" cx="40" cy="40" r="35"/>
+                  <circle class="timer-fill" cx="40" cy="40" r="35" id="timer-circle-fill"/>
+                </svg>
+                <div class="timer-text" id="timer-text">٢٣:٤٥</div>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted)">متبقي</div>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px">تقدمك: <span style="font-weight:700;color:var(--primary)">السؤال ٣ من ١٠</span></div>
+          <div class="exam-progress-steps">
+            <div class="exam-step done">١</div>
+            <div class="exam-step done">٢</div>
+            <div class="exam-step current">٣</div>
+            <div class="exam-step">٤</div>
+            <div class="exam-step">٥</div>
+            <div class="exam-step">٦</div>
+            <div class="exam-step">٧</div>
+            <div class="exam-step">٨</div>
+            <div class="exam-step">٩</div>
+            <div class="exam-step">١٠</div>
+          </div>
+        </div>
+        <!-- Question -->
+        <div class="question-card">
+          <div class="question-num">السؤال ٣ من ١٠ — الرياضيات</div>
+          <div class="question-text">إذا كانت الدالة f(x) = 3x² + 2x - 5، فما هي قيمة المشتق f'(x) عند x = 2؟</div>
+          <div id="answers">
+            <div class="answer-option" onclick="selectAnswer(this,'أ')">
+              <div class="answer-letter">أ</div>
+              <span>f'(2) = 12</span>
+            </div>
+            <div class="answer-option" onclick="selectAnswer(this,'ب')">
+              <div class="answer-letter">ب</div>
+              <span>f'(2) = 14</span>
+            </div>
+            <div class="answer-option" onclick="selectAnswer(this,'ج')">
+              <div class="answer-letter">ج</div>
+              <span>f'(2) = 16</span>
+            </div>
+            <div class="answer-option" onclick="selectAnswer(this,'د')">
+              <div class="answer-letter">د</div>
+              <span>f'(2) = 10</span>
+            </div>
+          </div>
+        </div>
+        <!-- Nav -->
+        <div class="exam-nav">
+          <button class="btn btn-secondary"><i class="fa-solid fa-arrow-right"></i> السابق</button>
+          <button class="btn btn-ghost" onclick="showToast('تم وضع علامة على السؤال 🚩','warning')"><i class="fa-solid fa-flag"></i> وضع علامة</button>
+          <button class="btn btn-primary" onclick="nextQuestion()">التالي <i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+        <!-- Result Preview -->
+        <div class="exam-result" style="margin-top:24px">
+          <div style="font-size:14px;font-weight:600;color:var(--text-muted);margin-bottom:16px">معاينة نتيجة — آخر اختبار</div>
+          <div class="result-circle">٩٥</div>
+          <h3 style="font-size:22px;font-weight:900;margin-bottom:6px">🎉 ممتاز جدًا!</h3>
+          <p style="color:var(--text-secondary);margin-bottom:20px">حصلت على ٩٥/١٠٠ في اختبار المشتقات السابق</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+            <div style="background:rgba(16,185,129,0.1);border-radius:var(--radius-md);padding:12px;text-align:center">
+              <div style="font-size:20px;font-weight:900;color:var(--emerald)">٩</div>
+              <div style="font-size:11px;color:var(--text-muted)">صحيح</div>
+            </div>
+            <div style="background:rgba(244,63,94,0.1);border-radius:var(--radius-md);padding:12px;text-align:center">
+              <div style="font-size:20px;font-weight:900;color:var(--rose)">١</div>
+              <div style="font-size:11px;color:var(--text-muted)">خطأ</div>
+            </div>
+            <div style="background:rgba(245,158,11,0.1);border-radius:var(--radius-md);padding:12px;text-align:center">
+              <div style="font-size:20px;font-weight:900;color:var(--amber)">١٢ د</div>
+              <div style="font-size:11px;color:var(--text-muted)">الوقت</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center">
+            <button class="btn btn-primary" onclick="showToast('جارٍ إعداد اختبار جديد...','info')"><i class="fa-solid fa-rotate"></i> اختبار جديد</button>
+            <button class="btn btn-secondary" onclick="showToast('جارٍ تحميل الشهادة...','info')"><i class="fa-solid fa-certificate"></i> استلم شهادتك</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== LEADERBOARD ===== -->
+<div class="page-section" id="section-leaderboard">
+  <div style="height:var(--nav-height)"></div>
+  <section class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge" style="margin-bottom:12px">🏆 قائمة المتفوقين</span>
+        <h2 class="section-title">المتفوقون <span class="gradient-text">هذا الشهر</span></h2>
+        <p class="section-subtitle">تنافس وتفوق — أنت الأفضل!</p>
+      </div>
+      <!-- Top 3 Podium -->
+      <div style="display:flex;justify-content:center;align-items:flex-end;gap:20px;margin-bottom:40px">
+        <div style="text-align:center;flex:1;max-width:160px">
+          <div class="avatar" style="width:56px;height:56px;font-size:20px;margin:0 auto 8px;background:linear-gradient(135deg,#94A3B8,#64748B);color:white">عف</div>
+          <div style="font-weight:700;font-size:14px">عمر الفيصل</div>
+          <div style="font-size:12px;color:var(--text-muted)">٩,٨٤٠ XP</div>
+          <div style="background:linear-gradient(135deg,#94A3B8,#64748B);color:white;padding:16px;border-radius:var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);margin-top:12px;font-size:24px;font-weight:900">#٢</div>
+        </div>
+        <div style="text-align:center;flex:1;max-width:180px;transform:translateY(-20px)">
+          <div style="font-size:28px;margin-bottom:4px">👑</div>
+          <div class="avatar" style="width:72px;height:72px;font-size:26px;margin:0 auto 8px;background:linear-gradient(135deg,var(--amber),#F97316);color:white;box-shadow:0 0 20px rgba(245,158,11,0.4)">سم</div>
+          <div style="font-weight:900;font-size:16px">سلمى محمد</div>
+          <div style="font-size:13px;color:var(--amber);font-weight:600">١٢,٣٥٠ XP</div>
+          <div style="background:linear-gradient(135deg,var(--amber),#F97316);color:white;padding:24px;border-radius:var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);margin-top:12px;font-size:32px;font-weight:900;box-shadow:0 8px 24px rgba(245,158,11,0.3)">#١</div>
+        </div>
+        <div style="text-align:center;flex:1;max-width:160px">
+          <div class="avatar" style="width:56px;height:56px;font-size:20px;margin:0 auto 8px;background:linear-gradient(135deg,#CD7F32,#92400E);color:white">نع</div>
+          <div style="font-weight:700;font-size:14px">نورا العتيبي</div>
+          <div style="font-size:12px;color:var(--text-muted)">٨,٩٢٠ XP</div>
+          <div style="background:linear-gradient(135deg,#CD7F32,#92400E);color:white;padding:12px;border-radius:var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);margin-top:12px;font-size:24px;font-weight:900">#٣</div>
+        </div>
+      </div>
+      <!-- List -->
+      <div class="leaderboard-list">
+        <div class="leaderboard-item rank-1"><div class="leaderboard-rank">🥇</div><div class="avatar avatar-gradient" style="width:40px;height:40px;font-size:14px">سم</div><div><div class="leaderboard-name">سلمى محمد</div><div class="leaderboard-level">مستوى ١٢ — نُخبوي</div></div><div class="leaderboard-score">١٢,٣٥٠</div><div class="leaderboard-badge">🔥</div></div>
+        <div class="leaderboard-item rank-2"><div class="leaderboard-rank">🥈</div><div class="avatar" style="width:40px;height:40px;background:linear-gradient(135deg,var(--secondary),var(--emerald));color:white;font-size:14px">عف</div><div><div class="leaderboard-name">عمر الفيصل</div><div class="leaderboard-level">مستوى ١١ — متفوق</div></div><div class="leaderboard-score">٩,٨٤٠</div><div class="leaderboard-badge">⚡</div></div>
+        <div class="leaderboard-item rank-3"><div class="leaderboard-rank">🥉</div><div class="avatar" style="width:40px;height:40px;background:linear-gradient(135deg,var(--amber),var(--rose));color:white;font-size:14px">نع</div><div><div class="leaderboard-name">نورا العتيبي</div><div class="leaderboard-level">مستوى ١٠ — متميزة</div></div><div class="leaderboard-score">٨,٩٢٠</div><div class="leaderboard-badge">⭐</div></div>
+        <div class="leaderboard-item"><div class="leaderboard-rank" style="color:var(--text-muted)">٤</div><div class="avatar" style="width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--primary));color:white;font-size:14px">مع</div><div><div class="leaderboard-name">محمد العلي</div><div class="leaderboard-level">مستوى ٩ — نشيط</div></div><div class="leaderboard-score">٧,٦٤٠</div><div class="leaderboard-badge">🎯</div></div>
+        <div class="leaderboard-item"><div class="leaderboard-rank" style="color:var(--text-muted)">٥</div><div class="avatar" style="width:40px;height:40px;background:linear-gradient(135deg,#E879F9,#EC4899);color:white;font-size:14px">رم</div><div><div class="leaderboard-name">ريم المنصور</div><div class="leaderboard-level">مستوى ٩ — نشيطة</div></div><div class="leaderboard-score">٧,٢٨٠</div><div class="leaderboard-badge">📚</div></div>
+        <div class="leaderboard-item" style="border:2px solid rgba(79,70,229,0.3);background:rgba(79,70,229,0.04)"><div class="leaderboard-rank" style="color:var(--primary)">٨</div><div class="avatar avatar-gradient" style="width:40px;height:40px;font-size:14px">أن</div><div><div class="leaderboard-name">أنت — سلمى</div><div class="leaderboard-level">مستوى ١٢ — نُخبوي</div></div><div class="leaderboard-score" style="color:var(--primary)">٦,١٠٠</div><div class="leaderboard-badge">👋</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== CERTIFICATES ===== -->
+<div class="page-section" id="section-certificates">
+  <div style="height:var(--nav-height)"></div>
+  <section class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge" style="margin-bottom:12px">🏅 شهاداتي</span>
+        <h2 class="section-title">إنجازاتك <span class="gradient-text">الموثّقة</span></h2>
+        <p class="section-subtitle">شهادات رقمية موثّقة تشارك مع الجامعات وأصحاب العمل</p>
+      </div>
+      <div class="certificates-grid">
+        <div class="certificate-card animate-on-scroll">
+          <div class="certificate-seal">🏆</div>
+          <div class="certificate-stars">★★★★★</div>
+          <div class="certificate-title">حساب التفاضل والتكامل</div>
+          <div class="certificate-subtitle">اجتاز بدرجة امتياز ٩٥٪</div>
+          <div class="certificate-date">مايو ٢٠٢٥</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:16px">
+            <button class="btn btn-primary" style="padding:8px 16px;font-size:13px" onclick="showToast('جارٍ تحميل الشهادة...','success')"><i class="fa-solid fa-download"></i> تحميل</button>
+            <button class="btn btn-secondary" style="padding:8px 16px;font-size:13px" onclick="showToast('تم نسخ رابط المشاركة!','info')"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
+          </div>
+        </div>
+        <div class="certificate-card animate-on-scroll">
+          <div class="certificate-seal">🎖️</div>
+          <div class="certificate-stars">★★★★☆</div>
+          <div class="certificate-title">الكيمياء العضوية المتقدمة</div>
+          <div class="certificate-subtitle">اجتاز بدرجة جيد جدًا ٨٧٪</div>
+          <div class="certificate-date">أبريل ٢٠٢٥</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:16px">
+            <button class="btn btn-primary" style="padding:8px 16px;font-size:13px" onclick="showToast('جارٍ تحميل الشهادة...','success')"><i class="fa-solid fa-download"></i> تحميل</button>
+            <button class="btn btn-secondary" style="padding:8px 16px;font-size:13px" onclick="showToast('تم نسخ رابط المشاركة!','info')"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
+          </div>
+        </div>
+        <div class="certificate-card animate-on-scroll" style="opacity:0.6">
+          <div class="certificate-seal" style="background:var(--bg-tertiary);box-shadow:none;font-size:28px;color:var(--text-muted)">🔒</div>
+          <div class="certificate-title" style="color:var(--text-secondary)">ميكانيكا نيوتن</div>
+          <div class="certificate-subtitle">أكمل الكورس للحصول على شهادتك</div>
+          <div class="progress-bar" style="margin:16px 0"><div class="progress-fill" style="width:15%"></div></div>
+          <div style="font-size:13px;font-weight:600;color:var(--primary)">١٥٪ — استمر!</div>
+          <button class="btn btn-primary" style="margin-top:12px;padding:8px 20px;font-size:13px" onclick="showSection('courses')">متابعة الكورس</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PROFILE ===== -->
+<div class="page-section" id="section-profile">
+  <div style="height:var(--nav-height)"></div>
+  <section class="section-sm">
+    <div class="container">
+      <div class="profile-layout">
+        <div class="profile-sidebar">
+          <div class="profile-card">
+            <div class="profile-avatar-large">سم</div>
+            <div class="profile-name">سلمى محمد</div>
+            <div class="profile-title">طالبة ثانوية عامة — الرياض</div>
+            <div class="profile-stats">
+              <div class="profile-stat-item"><div class="profile-stat-value">٣٦</div><div class="profile-stat-label">درسًا</div></div>
+              <div class="profile-stat-item"><div class="profile-stat-value">٢</div><div class="profile-stat-label">شهادة</div></div>
+              <div class="profile-stat-item"><div class="profile-stat-value">١٤</div><div class="profile-stat-label">يومًا</div></div>
+            </div>
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;font-weight:600"><span>المستوى ١٢</span><span style="color:var(--primary)">٢٣٥٠/٣٠٠٠</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+            </div>
+            <div class="profile-badges">
+              <div class="profile-badge" title="أسبوع نشيط">🔥</div>
+              <div class="profile-badge" title="أول اختبار">🎯</div>
+              <div class="profile-badge" title="متفوق">🏆</div>
+              <div class="profile-badge" title="شهادة">🏅</div>
+              <div class="profile-badge" title="أسرع طالب">⚡</div>
+              <div class="profile-badge" title="محب للعلم">📚</div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">معلومات الحساب</div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">الاسم</span><span style="font-weight:600">سلمى محمد</span></div>
+              <div class="divider"></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">المرحلة</span><span style="font-weight:600">ثانوية عامة — سنة ٣</span></div>
+              <div class="divider"></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">تاريخ الانضمام</span><span style="font-weight:600">يناير ٢٠٢٥</span></div>
+              <div class="divider"></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">الباقة</span><span class="tag tag-blue">نُخبة</span></div>
+            </div>
+            <button class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:16px" onclick="showToast('جارٍ فتح الإعدادات...','info')"><i class="fa-solid fa-pen"></i> تعديل الملف</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <!-- Activity -->
+          <div class="dash-card">
+            <div class="dash-card-title">نشاطي الأخير</div>
+            <div style="display:flex;flex-direction:column;gap:0">
+              <div class="lesson-item">
+                <div class="lesson-icon" style="background:rgba(16,185,129,0.1)">✅</div>
+                <div style="flex:1"><div class="lesson-name">أكملت درس التكامل المحدود</div><div class="lesson-time">اليوم — ٢:٣٠ م</div></div>
+                <span class="tag tag-green">+١٥٠ XP</span>
+              </div>
+              <div class="lesson-item">
+                <div class="lesson-icon" style="background:rgba(245,158,11,0.1)">🏆</div>
+                <div style="flex:1"><div class="lesson-name">تصدرت قائمة المتفوقين</div><div class="lesson-time">أمس — ٦:٠٠ م</div></div>
+                <span class="tag tag-amber">+٥٠٠ XP</span>
+              </div>
+              <div class="lesson-item">
+                <div class="lesson-icon" style="background:rgba(79,70,229,0.1)">📝</div>
+                <div style="flex:1"><div class="lesson-name">اجتزت اختبار المشتقات (٩٥٪)</div><div class="lesson-time">أمس — ٤:٠٠ م</div></div>
+                <span class="tag tag-blue">+٣٠٠ XP</span>
+              </div>
+            </div>
+          </div>
+          <!-- Stats visual -->
+          <div class="dash-card">
+            <div class="dash-card-title">إحصائيات أسبوعية</div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px">
+              <div style="text-align:center">
+                <div style="height:60px;display:flex;align-items:flex-end;justify-content:center">
+                  <div style="width:20px;background:rgba(79,70,229,0.2);border-radius:4px 4px 0 0;height:30px"></div>
+                </div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:4px">أحد</div>
+              </div>
+              <div style="text-align:center">
+                <div style="height:60px;display:flex;align-items:flex-end;justify-content:center">
+                  <div style="width:20px;background:rgba(79,70,229,0.4);border-radius:4px 4px 0 0;height:45px"></div>
+                </div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:4px">إثنين</div>
+              </div>
+              <div style="text-align:center">
+                <div style="height:60px;display:flex;align-items:flex-end;justify-content:center">
+                  <div style="width:20px;background:rgba(79,70,229,0.6);border-radius:4px 4px 0 0;height:55px"></div>
+                </div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:4px">ثلاثاء</div>
+              </div>
+              <div style="text-align:center">
+                <div style="height:60px;display:flex;align-items:flex-end;justify-content:center">
+                  <div style="width:20px;background:rgba(79,70,229,0.2);border-radius:4px 4px 0 0;height:20px"></div>
+                </div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:4px">أربعاء</div>
+              </div>
+              <div style="text-align:center">
+                <div style="height:60px;display:flex;align-items:flex-end;justify-content:center">
+                  <div style="width:20px;background:var(--primary);border-radius:4px 4px 0 0;height:60px"></div>
+                </div>
+                <div style="font-size:10px;color:var(--primary);font-weight:700;margin-top:4px">خميس</div>
+              </div>
+              <div style="text-align:center">
+                <div style="height:60px;display:flex;align-items:flex-end;justify-content:center">
+                  <div style="width:20px;background:rgba(79,70,229,0.15);border-radius:4px 4px 0 0;height:10px"></div>
+                </div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:4px">جمعة</div>
+              </div>
+              <div style="text-align:center">
+                <div style="height:60px;display:flex;align-items:flex-end;justify-content:center">
+                  <div style="width:20px;background:rgba(79,70,229,0.35);border-radius:4px 4px 0 0;height:40px"></div>
+                </div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:4px">سبت</div>
+              </div>
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:8px;text-align:center">ساعات الدراسة هذا الأسبوع</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== AUTH ===== -->
+<div class="page-section" id="section-auth">
+  <div class="auth-layout" style="min-height:100vh">
+    <div class="auth-left">
+      <div style="position:relative;z-index:1;text-align:center">
+        <div style="font-size:48px;font-weight:900;color:white;margin-bottom:8px">نُخبة<span style="opacity:0.7">.</span></div>
+        <div style="font-size:18px;color:rgba(255,255,255,0.8);margin-bottom:40px">منصة التفوق الدراسي</div>
+        <div style="display:flex;flex-direction:column;gap:16px;text-align:right">
+          <div style="display:flex;gap:12px;align-items:center;background:rgba(255,255,255,0.1);padding:14px 18px;border-radius:var(--radius-md)">
+            <span style="font-size:24px">🎯</span>
+            <span style="color:white;font-size:14px">+٨٠ ألف طالب يثقون بنا</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;background:rgba(255,255,255,0.1);padding:14px 18px;border-radius:var(--radius-md)">
+            <span style="font-size:24px">📚</span>
+            <span style="color:white;font-size:14px">+٥٠٠ درس تفاعلي</span>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;background:rgba(255,255,255,0.1);padding:14px 18px;border-radius:var(--radius-md)">
+            <span style="font-size:24px">🏆</span>
+            <span style="color:white;font-size:14px">٩٨٪ معدل نجاح الطلاب</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form-wrap">
+        <div style="margin-bottom:24px">
+          <div class="nav-logo" style="font-size:26px;margin-bottom:16px">نُخبة<span style="color:var(--text-primary);-webkit-text-fill-color:var(--text-primary)">.</span></div>
+          <h1 class="auth-title">أهلًا بك مجددًا 👋</h1>
+          <p class="auth-subtitle">سجّل دخولك وتابع رحلتك نحو التفوق</p>
+        </div>
+        <!-- Social Login -->
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
+          <button class="btn btn-secondary" style="width:100%;justify-content:center;gap:10px" onclick="showToast('جارٍ التسجيل بحساب Google...','info')">
+            <img src="https://www.google.com/favicon.ico" style="width:18px;height:18px;border-radius:50%" alt="Google">
+            متابعة بـ Google
+          </button>
+          <button class="btn btn-secondary" style="width:100%;justify-content:center;gap:10px" onclick="showToast('جارٍ التسجيل بحساب Apple...','info')">
+            <i class="fab fa-apple" style="font-size:18px"></i>
+            متابعة بـ Apple
+          </button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+          <div class="divider" style="flex:1"></div>
+          <span style="font-size:13px;color:var(--text-muted)">أو بالبريد الإلكتروني</span>
+          <div class="divider" style="flex:1"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني</label>
+          <div class="form-input-wrap">
+            <input class="form-input" type="email" placeholder="salma@example.com">
+            <i class="fa-regular fa-envelope form-input-icon"></i>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">
+            كلمة المرور
+            <a href="#" style="font-size:12px;color:var(--primary);margin-right:auto;float:left">نسيت كلمة المرور؟</a>
+          </label>
+          <div class="form-input-wrap">
+            <input class="form-input" type="password" placeholder="••••••••">
+            <i class="fa-regular fa-eye form-input-icon" style="cursor:pointer"></i>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:16px;margin-bottom:16px" onclick="showToast('مرحبًا بك! تم تسجيل الدخول بنجاح 🎉','success');setTimeout(()=>showSection('dashboard'),800)">
+          <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
+        </button>
+        <p style="text-align:center;font-size:14px;color:var(--text-secondary)">
+          ليس لديك حساب؟ <a href="#" style="color:var(--primary);font-weight:600" onclick="showToast('سيتم إنشاء حساب جديد','info')">إنشاء حساب مجاني</a>
+        </p>
+        <button class="btn btn-ghost" style="margin-top:24px;font-size:14px;color:var(--text-muted)" onclick="showSection('home')"><i class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <div class="bottom-nav-item active" onclick="showSection('home')">
+      <i class="fa-solid fa-house"></i>
+      <span>الرئيسية</span>
+    </div>
+    <div class="bottom-nav-item" onclick="showSection('courses')">
+      <i class="fa-solid fa-book-open"></i>
+      <span>دروسي</span>
+    </div>
+    <div class="bottom-nav-item" onclick="showSection('dashboard')">
+      <div class="bottom-nav-icon-wrap">
+        <i class="fa-solid fa-chart-line"></i>
+        <span class="bottom-nav-badge">٣</span>
+      </div>
+      <span>لوحتي</span>
+    </div>
+    <div class="bottom-nav-item" onclick="showSection('leaderboard')">
+      <i class="fa-solid fa-trophy"></i>
+      <span>تفوق</span>
+    </div>
+    <div class="bottom-nav-item" onclick="showSection('profile')">
+      <i class="fa-solid fa-user"></i>
+      <span>حسابي</span>
+    </div>
+  </div>
+</nav>
+
+<script>
+// ===== LOADING =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const ls = document.getElementById('loading-screen');
+    ls.classList.add('hidden');
+    setTimeout(() => ls.remove(), 500);
+    animateOnScroll();
+  }, 2000);
+});
+
+// ===== THEME =====
+let dark = false;
+function toggleTheme() {
+  dark = !dark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
+  document.getElementById('theme-icon').className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  showToast(dark ? 'تم تفعيل الوضع الليلي 🌙' : 'تم تفعيل الوضع النهاري ☀️', 'info');
+}
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ===== MOBILE NAV =====
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+  document.getElementById('mobile-overlay').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+  document.getElementById('mobile-overlay').classList.remove('open');
+}
+
+// ===== SECTIONS =====
+function showSection(name) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('section-' + name);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeMobileNav();
+    // Update bottom nav
+    document.querySelectorAll('.bottom-nav-item').forEach(i => i.classList.remove('active'));
+  }
+  setTimeout(animateOnScroll, 100);
+}
+
+// ===== FAQ =====
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ===== EXAM =====
+function selectAnswer(el, letter) {
+  document.querySelectorAll('.answer-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function nextQuestion() {
+  showToast('انتقلت للسؤال التالي ✅', 'success');
+  document.querySelectorAll('.answer-option').forEach(o => o.classList.remove('selected'));
+  const steps = document.querySelectorAll('.exam-step');
+  let curr = 2;
+  steps[curr].classList.remove('current');
+  steps[curr].classList.add('done');
+  if (curr + 1 < steps.length) steps[curr + 1].classList.add('current');
+}
+
+// ===== TOAST =====
+function showToast(msg, type = 'info') {
+  const icons = { success: 'fa-circle-check', info: 'fa-circle-info', warning: 'fa-triangle-exclamation' };
+  const colors = { success: 'var(--emerald)', info: 'var(--primary)', warning: 'var(--amber)' };
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<i class="fa-solid ${icons[type]}" style="font-size:20px;color:${colors[type]}"></i><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-20px)';
+    toast.style.transition = 'all 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+// ===== SCROLL ANIMATION =====
+function animateOnScroll() {
+  const els = document.querySelectorAll('.animate-on-scroll:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', animateOnScroll);
+
+// ===== TIMER =====
+let seconds = 23 * 60 + 45;
+function updateTimer() {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  const el = document.getElementById('timer-text');
+  if (el) {
+    const mAr = m.toString().replace(/0/g,'٠').replace(/1/g,'١').replace(/2/g,'٢').replace(/3/g,'٣').replace(/4/g,'٤').replace(/5/g,'٥');
+    const sAr = s.toString().padStart(2,'0').replace(/0/g,'٠').replace(/1/g,'١').replace(/2/g,'٢').replace(/3/g,'٣').replace(/4/g,'٤').replace(/5/g,'٥');
+    el.textContent = mAr + ':' + sAr;
+  }
+  const fill = document.getElementById('timer-circle-fill');
+  if (fill) {
+    const totalSec = 25 * 60;
+    const pct = 1 - (seconds / totalSec);
+    fill.style.strokeDashoffset = 220 - (pct * 220);
+    if (seconds < 60) fill.style.stroke = 'var(--rose)';
+  }
+  if (seconds > 0) seconds--;
+}
+setInterval(updateTimer, 1000);
+
+// ===== SHOW HOME TOAST =====
+setTimeout(() => {
+  if (document.getElementById('section-home').classList.contains('active')) {
+    showToast('مرحبًا بك في نُخبة! 🎓 ابدأ رحلتك اليوم', 'success');
+  }
+}, 2500);
+</script>
+</body>
+</html>
